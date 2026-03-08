@@ -54,11 +54,11 @@ export default function DashboardPage() {
         <ScrollArea className="flex-1">
           <div className="p-6 lg:p-8">
             {/* Page Header */}
-            <div className="mb-6">
-              <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            <div className="mb-8">
+              <h1 className="font-[var(--font-heading)] text-4xl md:text-5xl font-bold uppercase tracking-wide text-foreground">
                 {activeItem}
               </h1>
-              <p className="mt-1 text-sm text-muted-foreground">
+              <p className="mt-2 text-sm text-muted-foreground">
                 Manage and organize your digital assets
               </p>
             </div>
@@ -68,17 +68,29 @@ export default function DashboardPage() {
               <AnalyticsCards />
             </div>
 
-            {/* Search & Filters */}
-            <div className="mb-6">
-              <SearchFilters
-                onUploadClick={() => setUploadModalOpen(true)}
-                viewMode={viewMode}
-                onViewModeChange={setViewMode}
-              />
-            </div>
+            {/* All Resources Section */}
+            <section className="rounded-xl border border-border bg-card/50 p-4 md:p-6">
+              <div className="mb-4 flex items-center justify-between">
+                <h2 className="font-[var(--font-heading)] text-2xl font-semibold uppercase tracking-wide text-foreground">
+                  All Resources
+                </h2>
+                <span className="text-sm text-muted-foreground">14 items</span>
+              </div>
+              
+              {/* Search & Filters */}
+              <div className="mb-4">
+                <SearchFilters
+                  onUploadClick={() => setUploadModalOpen(true)}
+                  viewMode={viewMode}
+                  onViewModeChange={setViewMode}
+                />
+              </div>
 
-            {/* Asset Grid */}
-            <AssetGrid viewMode={viewMode} />
+              {/* Scrollable Asset Grid */}
+              <div className="max-h-[600px] overflow-y-auto pr-2 scrollbar-thin scrollbar-track-transparent scrollbar-thumb-border">
+                <AssetGrid viewMode={viewMode} />
+              </div>
+            </section>
           </div>
         </ScrollArea>
       </main>
